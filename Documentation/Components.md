@@ -1,28 +1,31 @@
-# Components
+# Hardware Components
 
-This project uses an Arduino Uno and an RFID module to create a simple access control system. The system identifies RFID cards and displays the access status using an LCD and two LEDs.
+This project uses an Arduino Uno and an RFID RC522 module to build a simple RFID-based access control system.
 
-## Hardware Components
+The system reads RFID card identifiers (UIDs), checks them against an authorized UID stored in the Arduino code, and displays the access status using an LCD and two LEDs.
 
-| No. | Component | Description |
-|---|---|---|
-| 1 | Arduino Uno | The main microcontroller board responsible for processing RFID data and controlling the output components. |
-| 2 | RFID RC522 Module | A 13.56 MHz RFID reader module used to detect and read RFID card identifiers (UIDs). |
-| 3 | RFID Card / Tag | Used to communicate with the RC522 reader. Each card has a unique identifier (UID). |
-| 4 | 16x2 LCD Display | Displays system messages and informs the user about the access status. |
-| 5 | Green LED | Indicates successful card recognition and authorized access. |
-| 6 | Red LED | Indicates an unrecognized card or denied access. |
-| 7 | Potentiometer | Used to adjust the LCD display contrast. |
-| 8 | Resistors | Used to limit the current flowing through the LEDs. |
-| 9 | Breadboard | Provides a platform for connecting electronic components without soldering. |
-| 10 | Jumper Wires | Used to establish electrical connections between the components. |
-| 11 | USB Cable | Used to upload the Arduino program and provide power to the board. |
+## Components List
 
-## Important Notes
+| No. | Component | Quantity | Description / Function |
+|---|---|---:|---|
+| 1 | Arduino Uno | 1 | Main microcontroller board that processes RFID data and controls the system. |
+| 2 | RFID RC522 Module | 1 | Reads RFID card identifiers using 13.56 MHz radio frequency communication. |
+| 3 | RFID Card / Tag | 1 or more | Used to communicate with the RC522 reader. Each card has a unique identifier (UID). |
+| 4 | LCD 16x2 Display | 1 | Displays system messages and access status. |
+| 5 | Green LED | 1 | Indicates successful card recognition and authorized access. |
+| 6 | Red LED | 1 | Indicates an unrecognized card and denied access. |
+| 7 | Potentiometer | 1 | Adjusts the contrast of the LCD display. |
+| 8 | Current-Limiting Resistors | 2 | Limit the current flowing through the LEDs to protect them. |
+| 9 | Breadboard | 1 | Provides a platform for connecting electronic components without soldering. |
+| 10 | Jumper Wires | Several | Connect the electronic components to the Arduino Uno. |
+| 11 | USB Cable | 1 | Connects the Arduino Uno to a computer for programming and power supply. |
+
+## Additional Information
 
 - The Arduino Uno is the main controller of the system.
 - The RC522 module operates at 3.3V.
-- The Arduino Uno provides a 3.3V power output.
+- The LCD is controlled in 4-bit mode.
+- The RFID reader communicates with the Arduino using the SPI protocol.
 - A separate logic level converter was not used in the final physical circuit.
 
-**Note:** The level converter visible in the initial components photo was not used in the final circuit.
+**Note:** A logic level converter may be needed to protect the RC522 from the Arduino Uno's 5V logic signals.
